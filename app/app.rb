@@ -15,6 +15,11 @@ require_relative "helpers/forms_helper"
 configure do
   set :app_file, "app/app"
   set :server, "puma"
+  set :static, true
+  set :root, File.dirname(__FILE__)
+  set :static_headers, {
+    "x-static-asset" => "served-by-sinatra"
+  }
 end
 
 class WebTaskShipper < Sinatra::Application
