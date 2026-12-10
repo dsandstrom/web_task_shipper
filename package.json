@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build:css": "sass --load-path=node_modules --load-path=vendor/assets/stylesheets --style compressed ./app/assets/stylesheets/application.sass.scss:./app/public/assets/application.css ./app/assets/stylesheets/fontastic.sass.scss:./app/public/assets/fontastic.css",
-    "build:js": "esbuild app/assets/javascript/application.js --bundle --format=esm --minify --outfile=app/public/assets/application.js",
+    "build": "esbuild app/assets/javascript/application.js --bundle --format=esm --minify --outfile=app/public/assets/application.js",
     "lint:css": "stylelint app/assets/stylesheets/**/*.scss --config ./stylelint.config.js"
   }
 }
