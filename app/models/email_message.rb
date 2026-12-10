@@ -53,7 +53,7 @@ class EmailMessage
     def setup_delivery_method(mail)
       mail.delivery_method :smtp,
                            address: ENV.fetch("EMAIL_HOST"),
-                           port: 587,
+                           port: ENV.fetch("EMAIL_PORT", 587),
                            domain: ENV.fetch("EMAIL_DOMAIN"),
                            user_name: ENV.fetch("EMAIL_USERNAME"),
                            password: ENV.fetch("EMAIL_PASSWORD"),
