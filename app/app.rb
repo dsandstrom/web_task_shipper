@@ -16,13 +16,10 @@ configure do
   set :app_file, "app/app"
   set :server, "puma"
   # assets not working on prod, trying configs
-  set :static, true
-  set :root, File.dirname(__FILE__)
-  set :static_headers, {
-    "x-static-asset" => "served-by-sinatra"
-  }
   set :public_folder, File.join(File.dirname(__FILE__), "public")
 end
+
+use Rack::Static, urls: ["/assets"], root: "public", cascade: true
 
 class WebTaskShipper < Sinatra::Application
   helpers LayoutHelper, FormsHelper
