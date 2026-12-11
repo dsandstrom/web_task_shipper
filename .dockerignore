@@ -1,0 +1,9 @@
+node_modules
+tmp
+spec
+log
+.bundle
+.git
+.circleci
+.github
+app/public/assets
