@@ -1,1 +1,1 @@
-release: bundle exec rackup config.ru
+release: bundle exec rackup config.ru -p $PORT
