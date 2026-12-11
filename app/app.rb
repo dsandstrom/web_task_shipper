@@ -15,11 +15,7 @@ require_relative "helpers/forms_helper"
 configure do
   set :app_file, "app/app"
   set :server, "puma"
-  # assets not working on prod, trying configs
-  set :public_folder, File.join(File.dirname(__FILE__), "public")
 end
-
-use Rack::Static, urls: ["/assets"], root: "public", cascade: true
 
 class WebTaskShipper < Sinatra::Application
   helpers LayoutHelper, FormsHelper
