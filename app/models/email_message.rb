@@ -42,8 +42,9 @@ class EmailMessage
     def delivery
       mail = Mail.new do
         to ENV.fetch("EMAIL_ADDRESS")
-        subject "Message from Website"
-        from ENV.fetch("EMAIL_USERNAME")
+        subject "Message from Task Shipper Website"
+        from "TS <#{ENV.fetch('EMAIL_USERNAME')}>"
+        content_type "text/html; charset=UTF-8"
       end
 
       mail["body"] = mail_body
@@ -78,13 +79,14 @@ class EmailMessage
         <p>#{name} <#{return_email}></p>
 
         <p>
-          <a href="mailto:#{ERB::Util.url_encode(reply_href)}">Send reply</a>
+          <a href="mailto:#{reply_href}">Send reply</a>
         </p>
       BODY
     end
 
     def reply_href
-      "#{return_email}?subject=#{RETURN_SUBJECT}&body=#{reply_body}"
+      "#{return_email}?subject=#{ERB::Util.url_encode(RETURN_SUBJECT)}" \
+        "&body=#{ERB::Util.url_encode(reply_body)}"
     end
 
     def reply_body
