@@ -42,8 +42,8 @@ class EmailMessage
     def delivery
       mail = Mail.new do
         to ENV.fetch("EMAIL_ADDRESS")
-        subject "Message from Website"
-        from ENV.fetch("EMAIL_USERNAME")
+        subject "Message from Task Shipper Website"
+        from "TS <#{ENV.fetch("EMAIL_USERNAME")}>"
       end
 
       mail["body"] = mail_body
