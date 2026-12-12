@@ -78,13 +78,14 @@ class EmailMessage
         <p>#{name} <#{return_email}></p>
 
         <p>
-          <a href="mailto:#{ERB::Util.url_encode(reply_href)}">Send reply</a>
+          <a href="mailto:#{reply_href}">Send reply</a>
         </p>
       BODY
     end
 
     def reply_href
-      "#{return_email}?subject=#{RETURN_SUBJECT}&body=#{reply_body}"
+      "#{return_email}?subject=#{ERB::Util.url_encode(RETURN_SUBJECT)}" \
+        "&body=#{ERB::Util.url_encode(reply_body)}"
     end
 
     def reply_body
