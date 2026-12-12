@@ -71,13 +71,9 @@ class EmailMessage
     def mail_body
       <<~BODY
         <h1>Task Shipper</h1>
-
         <p>New message from website:</p>
-
         <blockquote>#{body}</blockquote>
-
-        <p>#{name} <#{return_email}></p>
-
+        <p>- #{name} <#{return_email}></p>
         <p>
           <a href="mailto:#{reply_href}">Send reply</a>
         </p>
@@ -91,10 +87,7 @@ class EmailMessage
 
     def reply_body
       <<~BODY
-        <p>
-          On #{Time.now.strftime('%b %-d %Y, at %-l:%M %P')}, #{name} <#{return_email}> wrote:
-        </p>
-
+        <p>On #{Time.now.strftime('%b %-d %Y, at %-l:%M %P')}, #{name} <#{return_email}> wrote:</p>
         <blockquote>#{body}</blockquote>
       BODY
     end
