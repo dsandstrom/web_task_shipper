@@ -7,6 +7,8 @@ class EmailMessage
   EMAIL_REGEX =
     %r{\A[a-z0-9_.!\-\#$%&'*+/=?^`{|}~]+@[a-z0-9][a-z0-9\-.]{1,62}[a-z0-9]\.[a-z]{1,20}\z}i
 
+  RETURN_SUBJECT = "Response from Task Shipper".freeze
+
   attr_accessor :name, :return_email, :body, :title, :loaded_at
 
   validates :name, presence: true, length: { maximum: 150 }
@@ -41,10 +43,10 @@ class EmailMessage
       mail = Mail.new do
         to ENV.fetch("EMAIL_ADDRESS")
         subject "Message from Website"
+        from ENV.fetch("EMAIL_USERNAME")
       end
 
-      mail["from"] = "#{name} <#{return_email}>"
-      mail["body"] = body
+      mail["body"] = mail_body
 
       setup_delivery_method(mail)
       mail
@@ -63,5 +65,35 @@ class EmailMessage
 
     def blank?(value)
       value.nil? || value.empty?
+    end
+
+    def mail_body
+      <<~BODY
+        <h1>Task Shipper</h1>
+
+        <p>New message from website:</p>
+
+        <blockquote>#{body}</blockquote>
+
+        <p>#{name} <#{return_email}></p>
+
+        <p>
+          <a href="mailto:#{ERB::Util.url_encode(reply_href)}">Send reply</a>
+        </p>
+      BODY
+    end
+
+    def reply_href
+      "#{return_email}?subject=#{RETURN_SUBJECT}&body=#{reply_body}"
+    end
+
+    def reply_body
+      <<~BODY
+        <p>
+          On #{Time.now.strftime('%b %-d %Y, at %-l:%M %P')}, #{name} <#{return_email}> wrote:
+        </p>
+
+        <blockquote>#{body}</blockquote>
+      BODY
     end
 end
