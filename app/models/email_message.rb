@@ -43,7 +43,8 @@ class EmailMessage
       mail = Mail.new do
         to ENV.fetch("EMAIL_ADDRESS")
         subject "Message from Task Shipper Website"
-        from "TS <#{ENV.fetch("EMAIL_USERNAME")}>"
+        from "TS <#{ENV.fetch('EMAIL_USERNAME')}>"
+        content_type "text/html; charset=UTF-8"
       end
 
       mail["body"] = mail_body
